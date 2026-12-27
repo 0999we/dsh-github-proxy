@@ -1,0 +1,5 @@
+- insert:
+    - id: github-proxy
+      name: dsh-github-proxy
+      config:
+        proxyUrl: ''

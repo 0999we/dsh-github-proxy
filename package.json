@@ -1,0 +1,64 @@
+{
+  "name": "dsh-github-proxy",
+  "version": "0.1.0",
+  "description": "让 DSH 内和 git、gh 等子进程中的 GitHub 连接全部走指定的 HTTP/HTTPS 代理，其他网站保持直连。",
+  "author": "0999we",
+  "license": "MIT",
+  "homepage": "https://github.com/0999we/dsh-github-proxy#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/0999we/dsh-github-proxy.git"
+  },
+  "bugs": {
+    "url": "https://github.com/0999we/dsh-github-proxy/issues"
+  },
+  "icon": "./icon.svg",
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "plugin",
+    "github",
+    "proxy"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib",
+    "cordis.patch.yml",
+    "locale",
+    "assets",
+    "icon.svg",
+    "README.md"
+  ],
+  "engines": {
+    "dsh": "^0.4.0-rc.1"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-http-proxy": "^0.4.0-rc.1",
+    "@deepseek-ai/schemastery": "^3.21.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-plugin-manager",
+        "@deepseek-ai/dsh-client-ui-settings"
+      ]
+    }
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "GitHub proxy",
+    "description": "Routes GitHub domains through an HTTP/HTTPS proxy while leaving other traffic direct, covering in-app requests and git/gh child processes."
+  }
+}
